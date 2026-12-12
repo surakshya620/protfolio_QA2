@@ -1,0 +1,670 @@
+/* style.css - colors, spacing and layout for the portfolio.
+   Style of this file: the CODE comes first, and its
+   EXPLANATION comes right AFTER it. */
+
+
+/* ===== 1. VARIABLES (light theme, then dark theme) ===== */
+
+:root {
+  --primary: #4338ca;
+  --primary-dark: #312e81;
+  --accent: #fde68a;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --soft: #eef2ff;
+  --btn: #4338ca;
+  --btn-hover: #312e81;
+  --hero-from: #4338ca;
+  --hero-to: #312e81;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --danger: #dc2626;
+  --radius: 14px;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --header-h: 64px;
+}
+
+[data-theme="dark"] {
+  --primary: #818cf8;
+  --primary-dark: #c7d2fe;
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --border: #334155;
+  --soft: #263248;
+  --btn: #4f46e5;
+  --btn-hover: #6366f1;
+  --hero-from: #312e81;
+  --hero-to: #1e1b4b;
+  --input-bg: #0f172a;
+  --input-border: #475569;
+  --danger: #f87171;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+/*
+  EXPLANATION
+  Every color is written ONCE here, and used everywhere with var(--name).
+  [data-theme="dark"] matches the html tag when script.js (or the tiny
+  script in the head) sets data-theme="dark". It replaces the same names
+  with dark colors, so the whole page changes without any other rule.
+  Try: change --primary: #4338ca to #0f766e and press F5 (teal theme).
+*/
+
+
+/* ===== 2. RESET AND BASE ===== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  transition: background 0.3s, color 0.3s;
+}
+
+a {
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/*
+  EXPLANATION
+  box-sizing: border-box   : width includes padding and border (no surprises).
+  scroll-behavior: smooth  : menu links glide instead of jumping.
+  scroll-padding-top       : stops the sticky header from covering the title
+                             after a menu click.
+  :focus-visible           : shows a clear outline when you use the Tab key.
+                             Keyboard users need this.
+  .container               : a centered box, max 1000px wide. margin 0 auto
+                             centers it.
+*/
+
+
+/* ===== 3. HEADER AND MENU ===== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--header-h);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  background: var(--soft);
+  color: var(--primary);
+}
+
+.nav-links a.active {
+  background: var(--btn);
+  color: #ffffff;
+}
+
+.nav-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--soft);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/*
+  EXPLANATION
+  position: sticky + top: 0 : the header sticks to the top while scrolling.
+  z-index: 50               : puts the header above other things (like a
+                              card that moves up on hover).
+  display: flex             : puts the brand, menu and buttons in one ROW.
+  margin-left: auto         : pushes the menu to the right side.
+  .nav-links a.active       : the link of the section you are reading.
+                              script.js adds and removes this class.
+  .menu-toggle              : hidden on big screens, shown on phones (see
+                              the media query at the end).
+*/
+
+
+/* ===== 4. HERO ===== */
+
+.hero {
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  color: #ffffff;
+  text-align: center;
+  padding: 4rem 0 3.5rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 1rem;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.2;
+}
+
+.hero-role {
+  min-height: 3.2em;
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+.cursor {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/*
+  EXPLANATION
+  linear-gradient     : the color slowly changes from one color to another.
+  display: grid + place-items: center : the easiest way to center the letters
+                        SC inside the circle (used when the photo is missing).
+  overflow: hidden    : cuts the square photo to the round frame.
+  object-fit: cover   : fills the circle without stretching your face. The
+                        extra part of the photo is cropped.
+  border-radius: 50%  : turns a square into a circle.
+  clamp(min, middle, max) : the heading is 1.8rem on a small phone, 2.8rem on
+                        a big screen, and grows smoothly in between.
+  @keyframes blink    : an animation. At 50% of the time the cursor is
+                        invisible, so it blinks.
+  min-height          : keeps the area the same size while the typing changes,
+                        so the page does not jump.
+*/
+
+
+/* ===== 5. BUTTONS ===== */
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-light {
+  background: #ffffff;
+  color: #312e81;
+}
+
+.btn-outline {
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #ffffff;
+}
+
+.btn-outline:hover {
+  background: #ffffff;
+  color: #312e81;
+}
+
+.btn-solid {
+  background: var(--btn);
+  color: #ffffff;
+}
+
+.btn-solid:hover {
+  background: var(--btn-hover);
+}
+
+/*
+  EXPLANATION
+  .btn holds the shape. btn-light, btn-outline and btn-solid hold the color.
+  One element uses both classes, for example class="btn btn-light".
+  font: inherit makes a real button use the page font.
+  translateY(-2px) lifts the button 2 pixels on hover.
+*/
+
+
+/* ===== 6. SECTIONS AND CARDS ===== */
+
+.section {
+  padding: 2.5rem 0 0.5rem;
+}
+
+.section h2 {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 3px solid var(--accent);
+  color: var(--primary);
+}
+
+.sub-title {
+  margin: 1.75rem 0 1rem;
+  color: var(--primary-dark);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h3,
+.card h4 {
+  margin: 0 0 0.5rem;
+  color: var(--primary-dark);
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.card li {
+  margin-bottom: 0.4rem;
+}
+
+.card p {
+  margin: 0 0 0.6rem;
+}
+
+.card-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.card .tags li {
+  margin: 0;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--primary-dark);
+  font-size: 0.9rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #1f2937;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/*
+  EXPLANATION
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))
+      means: make as many columns as fit, each at least 260px wide and
+      sharing the free space equally. On a phone you get 1 column, on a
+      laptop 3. This is RESPONSIVE design with one line.
+  .card                 : white box + border + soft shadow + rounded corners.
+  .card .tags li        : a li inside a .tags inside a .card. A longer
+                          selector is more specific, so it wins over .card li.
+  The accent line below each h2 comes from border-bottom on an
+  inline-block heading, so the line is only as wide as the text.
+*/
+
+
+/* ===== 7. PROCESS STEPS ===== */
+
+.steps {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 0.9rem 1rem 0.9rem 3.6rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--btn);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/*
+  EXPLANATION
+  CSS counters number the steps for us:
+  counter-reset      : start a counter named step at 0.
+  counter-increment  : add 1 for every li.
+  ::before + content : draws the number as a fake element before the text.
+  position: absolute inside position: relative puts the circle at the left
+  of its own row.
+*/
+
+
+/* ===== 8. GITHUB REPOSITORIES ===== */
+
+.repo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.repo-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+}
+
+.repo-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/*
+  EXPLANATION
+  grid-column: 1 / -1 makes the "Loading..." text use the full row, from
+  the first line to the last line of the grid.
+*/
+
+
+/* ===== 9. CONTACT FORM ===== */
+
+.form {
+  max-width: 560px;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field.invalid input,
+.field.invalid textarea {
+  border-color: var(--danger);
+}
+
+.error-text {
+  display: block;
+  min-height: 1.3em;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.form-status {
+  margin: 1rem 0 0;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.form-status.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.contact-links {
+  margin-top: 1.25rem;
+}
+
+/*
+  EXPLANATION
+  .field.invalid        : an element that has BOTH classes (no space between).
+                          script.js adds invalid when the box is wrong, and the
+                          border turns red.
+  min-height on .error-text : keeps room for the message, so the form does not
+                          jump when an error appears.
+  :empty                : matches an element with no content, so the status
+                          box is hidden until it has a message.
+*/
+
+
+/* ===== 10. FOOTER ===== */
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 1rem 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+
+/* ===== 11. PHONE SCREENS (media query) ===== */
+
+@media (max-width: 800px) {
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .nav-controls {
+    margin-left: auto;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+}
+
+/*
+  EXPLANATION
+  The rules inside work ONLY when the screen is 800px wide or smaller.
+  The menu becomes a drop-down panel (display: none = hidden).
+  script.js adds the class open when you press the three-line button, and
+  display: flex shows the panel.
+*/
+
+
+/* ===== 12. REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/*
+  EXPLANATION
+  Some people get dizzy from moving things. Their computer has a setting
+  "reduce motion". This block respects it and switches animations off.
+  !important means: this rule wins over all others.
+*/

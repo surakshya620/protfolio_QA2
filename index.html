@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Surakshya Chaulagain - Electronics and Communication Engineering student and aspiring QA Engineer with Selenium and Playwright automation skills.">
+  <title>Surakshya Chaulagain | QA Engineer</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tiny script that runs BEFORE the page is drawn. It sets the saved theme early, so the page does not flash white when you open it in dark mode. -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      var wantsDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (savedTheme === "dark" || (!savedTheme && wantsDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (error) { /* storage blocked: use the light theme */ }
+  </script>
+
+  <script src="script.js" defer></script>
+</head>
+
+<!--
+  EXPLANATION (head)
+  meta description   : the short text Google may show under your link.
+  link ... style.css : connects the CSS file (colors and layout).
+  inline script      : checks localStorage (the browser memory) and the
+                       computer's own dark setting, then sets data-theme
+                       on the html tag. style.css reads data-theme.
+  script ... defer   : connects script.js and runs it after the page is ready.
+-->
+
+<body>
+
+  <!-- ========== HEADER AND MENU ========== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+
+      <a class="brand" href="#top">Surakshya</a>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#automation">Automation</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode">🌙</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle"
+                aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
+      </div>
+
+    </div>
+  </header>
+
+  <!--
+    EXPLANATION (header)
+    The header stays at the top while you scroll (CSS: position sticky).
+    brand          : your name, links back to the top.
+    ul.nav-links   : the menu. Each href="#about" jumps to the section
+                     with id="about".
+    theme-toggle   : the moon button. script.js switches the dark mode.
+    menu-toggle    : the three-line button. It is visible only on phones.
+    aria-label, aria-expanded, aria-controls : extra information for screen
+                     readers, so blind visitors know what the buttons do.
+  -->
+
+
+  <!-- ========== HERO (first big area) ========== -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="avatar" id="avatar">
+        <img src="C:\Users\suru\Desktop\new_protfoli\me.jpg.jpg" alt="Photo of Surakshya Chaulagain" width="140" height="140">
+      </div>
+      <h1>Hi, I'm Surakshya Chaulagain</h1>
+      <p class="hero-role">
+        Electronics &amp; Communication Engineering student |
+        <span id="typed"></span><span class="cursor" aria-hidden="true">|</span>
+      </p>
+      <div class="hero-buttons">
+        <a class="btn btn-light" href="#projects">View My Work</a>
+        <a class="btn btn-outline" href="C:\Users\suru\Desktop\new_protfoli\CV_final.pdf" download>Download Resume</a>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    EXPLANATION (hero)
+    h1            : the ONE main heading of the page.
+    avatar        : a round frame with your photo inside. Save your photo as
+                    me.jpg in the same folder. If the file is missing,
+                    script.js shows the letters SC instead.
+                    alt describes the picture for blind visitors.
+                    width and height stop the page from jumping while the
+                    picture loads.
+    #typed        : empty on purpose. script.js types the roles into it.
+    download      : this attribute makes the browser download resume.pdf.
+                    Put your resume.pdf in the same folder as index.html.
+    class="btn btn-light" : one element can have TWO classes. btn gives the
+                    shape and btn-light gives the color.
+  -->
+
+
+  <main class="container">
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section" id="about">
+      <h2>About Me</h2>
+      <p>
+        I am a 7th semester Electronics and Communication Engineering student at
+        Sagarmatha Engineering College. I write test cases, report bugs, and automate
+        browser tests with Selenium and Playwright. My work is on GitHub.
+      </p>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section class="section" id="skills">
+      <h2>What I Can Do</h2>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Testing</h3>
+          <ul>
+            <li>Write test cases with positive, negative, edge and boundary scenarios</li>
+            <li>Report bugs with steps, expected result, actual result and screenshots</li>
+            <li>Test forms, navigation and responsive layouts using Chrome DevTools</li>
+            <li>Retest fixes and recheck related features</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Automation</h3>
+          <ul>
+            <li>Automate browser tests with <strong>Selenium</strong> in Python</li>
+            <li>Write end-to-end tests with <strong>Playwright</strong> in Python</li>
+            <li>Learning <strong>Cypress</strong> in JavaScript by testing this portfolio</li>
+            <li>Write test scripts in <strong>Python</strong></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Tools</h3>
+          <ul class="tags">
+            <li>Git &amp; GitHub</li>
+            <li>Jira</li>
+            <li>Postman</li>
+            <li>Chrome DevTools</li>
+            <li>VS Code</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!--
+      EXPLANATION (about and skills)
+      section.section : every part of the page uses the same class, so one
+                        CSS rule styles all of them.
+      div.grid        : CSS Grid puts the cards side by side on a laptop and
+                        stacks them on a phone, with no extra code.
+      article.card    : one white box. article means "a piece of content that
+                        makes sense alone".
+      ul.tags         : the same ul tag, but CSS turns the list into small
+                        pill labels.
+    -->
+
+    <!-- ========== PROJECTS ========== -->
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Selenium Projects</h3>
+          <p>Automated browser tests written with Selenium.</p>
+          <a class="card-link" href="https://github.com/surakshya620/selenium-projects"
+             target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <h3>Contact Form</h3>
+          <p>Form with validation. Test cases written and automated.</p>
+          <a class="card-link" href="https://github.com/surakshya620/contact-form"
+             target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <h3>Tic-Tac-Toe</h3>
+          <p>Browser game used to practice test design: win, draw and invalid moves.</p>
+          <a class="card-link" href="https://github.com/surakshya620/tic-tac-toe"
+             target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <h3>Playwright &amp; Selenium Testing</h3>
+          <p>Browser test scripts written with Playwright and Selenium.</p>
+          <p><span class="badge">Python</span></p>
+          <a class="card-link" href="https://github.com/surakshya620/playwright_selenium_testing"
+             target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <h3>QA Practice</h3>
+          <p>My QA practice: bug reports and test cases.</p>
+          <p><span class="badge">Test cases</span></p>
+          <a class="card-link" href="https://github.com/surakshya620/qa-practice"
+             target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <h3>QA Portfolio Website</h3>
+          <p>The source code of this portfolio, built with HTML, CSS and JavaScript.</p>
+          <p><span class="badge">CSS</span></p>
+          <a class="card-link" href="https://github.com/surakshya620/protfolio_QA"
+             target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+        </article>
+      </div>
+
+      <h3 class="sub-title">Latest from GitHub</h3>
+      <div class="repo-list" id="github-repos" aria-live="polite">
+        <p class="repo-status">Loading...</p>
+      </div>
+    </section>
+
+    <!--
+      EXPLANATION (projects)
+      target="_blank" rel="noopener noreferrer" : opens GitHub in a new tab,
+                        safely.
+      #github-repos   : starts with the text "Loading...". script.js asks the
+                        GitHub API for your newest repositories and replaces
+                        the text with cards.
+      aria-live="polite" : a screen reader announces the change when the
+                        cards appear.
+      Repositories that already have a card above are skipped in this list,
+      so nothing is shown twice.
+    -->
+
+    <!-- ========== AUTOMATION ========== -->
+    <section class="section" id="automation">
+      <h2>Test Automation</h2>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Selenium</h3>
+          <p>Browser automation scripts for login, forms and navigation checks.</p>
+          <p><span class="badge">Python</span></p>
+          <a class="card-link" href="https://github.com/surakshya620/selenium-projects"
+             target="_blank" rel="noopener noreferrer">View code →</a>
+        </article>
+
+        <article class="card">
+          <h3>Playwright</h3>
+          <p>Automated end-to-end tests with fast, reliable waits.</p>
+          <p><span class="badge">Python</span></p>
+          <a class="card-link" href="https://github.com/surakshya620/playwright_selenium_testing"
+             target="_blank" rel="noopener noreferrer">View code →</a>
+        </article>
+
+        <article class="card">
+          <h3>Cypress (learning)</h3>
+          <p>End-to-end tests for this portfolio: form validation, dark mode, mobile menu, mocked API.</p>
+          <p><span class="badge">JavaScript</span></p>
+          <a class="card-link" href="https://github.com/surakshya620/protfolio_QA"
+             target="_blank" rel="noopener noreferrer">View code →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== PROCESS ========== -->
+    <section class="section" id="process">
+      <h2>How I Test</h2>
+
+      <ol class="steps">
+        <li><strong>Understand</strong> the requirement and what the user expects.</li>
+        <li><strong>Plan</strong> the scenarios: positive, negative, edge and boundary.</li>
+        <li><strong>Write</strong> clear test cases with expected results.</li>
+        <li><strong>Execute</strong> manually and record the real results.</li>
+        <li><strong>Report</strong> bugs with steps, expected, actual and evidence.</li>
+        <li><strong>Automate</strong> repeated checks with Selenium, Playwright or Cypress.</li>
+        <li><strong>Retest</strong> fixes and run regression tests.</li>
+      </ol>
+    </section>
+
+    <!--
+      EXPLANATION (automation and process)
+      span.badge      : the small yellow label with the language name.
+      ol.steps        : an ordered list. The numbers in circles are drawn by
+                        CSS counters, so you never type the numbers.
+    -->
+
+    <!-- ========== EDUCATION ========== -->
+    <section class="section" id="education">
+      <h2>Education</h2>
+      <article class="card">
+        <h3>Bachelor in Electronics and Communication Engineering</h3>
+        <p>Sagarmatha Engineering College</p>
+        <p class="muted">Currently in 7th semester</p>
+      </article>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+
+      <form class="form" id="contact-form" novalidate>
+
+        <div class="field">
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="Your name">
+          <span class="error-text" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="you@example.com">
+          <span class="error-text" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" placeholder="Write your message"></textarea>
+          <span class="error-text" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="btn btn-solid">Send</button>
+        <p class="form-status" id="form-status" role="status"></p>
+
+      </form>
+
+      <p class="contact-links">
+        <a href="mailto:chaulagainsurakshya65@gmail.com">chaulagainsurakshya65@gmail.com</a>
+        |
+        <a href="https://github.com/surakshya620" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </section>
+
+    <!--
+      EXPLANATION (education and contact)
+      novalidate      : turns OFF the browser's own error bubbles, because
+                        script.js shows nicer messages under each box.
+      label for="..." : the for value matches the input id, so clicking the
+                        label puts the cursor in the box.
+      span.error-text : empty. script.js writes the error message here.
+      p#form-status   : the green or red message after pressing Send.
+      role="status"   : a screen reader reads the message aloud.
+    -->
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Surakshya Chaulagain</p>
+  </footer>
+
+  <!--
+    EXPLANATION (footer)
+    span#year : script.js writes the current year here, so you never update it.
+  -->
+
+</body>
+</html>
